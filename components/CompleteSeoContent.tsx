@@ -18,12 +18,13 @@ const problems = [
 ];
 
 const faqs = [
-  ['Can I watch TikTok without installing the app?','A public web page or embed may play in a browser, but TikTok and the device may still display login, consent, or app prompts.'],
-  ['Does this tool download videos?','No. It expands and cleans recognized TikTok links. It does not download media or bypass restrictions.'],
-  ['What is a TikTok short link?','It is an official redirect link such as vm.tiktok.com that must be expanded to discover the final TikTok destination.'],
-  ['Does it remove every tracking parameter?','It removes recognized common share parameters. TikTok may add new parameters or redirects outside this site’s control.'],
-  ['Are pasted links stored?','Short-link expansion sends the URL to the resolver. The interface does not create a personal history, but hosting and security providers may process normal request logs.'],
-  ['Does it work on mobile and desktop?','The interface is responsive. Playback and app prompts depend on TikTok, the browser, device, and region.'],
+  ["Can I watch TikTok without installing the app?","A public TikTok web page or embed may play in a browser, but TikTok and the device may still display login, consent, or app prompts."],
+  ["Does this tool download TikTok videos?","No. It expands and cleans recognized TikTok links. It does not download media or bypass restrictions."],
+  ["What is the difference between a short link and a full link?","A short link redirects through an official TikTok short-link host. A full link already contains a profile path or video ID."],
+  ["Does it work on iPhone, Android, and desktop?","The interface is responsive. Playback and app prompts depend on TikTok, the browser, device, and region."],
+  ["Does it remove every tracking parameter?","It removes recognized common share parameters. TikTok may introduce new parameters or redirects."],
+  ["Are pasted links stored?","The interface does not create a personal link history. Short links go to the resolver, and hosting or security providers may process normal request logs."],
+  ["Why is there no preview?","A preview needs a public numeric video ID. Even with a valid ID, TikTok may restrict embedding or require you to sign in."],
 ];
 
 export const CompleteSeoContent: React.FC = () => <div className="max-w-6xl mx-auto">
@@ -40,7 +41,7 @@ export const CompleteSeoContent: React.FC = () => <div className="max-w-6xl mx-a
 
   <section className="mt-20"><h2 className="text-3xl md:text-4xl font-black">Troubleshooting TikTok links</h2><div className="mt-8 grid md:grid-cols-2 gap-5">{problems.map(([q,a])=><article key={q} className="rounded-2xl border p-6"><h3 className="font-black">{q}</h3><p className="mt-2 text-sm leading-7 text-gray-600">{a}</p></article>)}</div></section>
 
-  <section className="mt-20"><h2 className="text-3xl md:text-4xl font-black">Related TikTok link tools</h2><div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4"><Link reloadDocument className="rounded-2xl border p-5 font-bold" to="/tools/username-extractor">Username Extractor<span className="mt-2 block text-sm font-normal text-gray-500">Read a username from a full link.</span></Link><Link reloadDocument className="rounded-2xl border p-5 font-bold" to="/tools/video-id-extractor">Video ID Extractor<span className="mt-2 block text-sm font-normal text-gray-500">Find a numeric video ID.</span></Link><Link reloadDocument className="rounded-2xl border p-5 font-bold" to="/tools/profile-link-generator">Profile Link Generator<span className="mt-2 block text-sm font-normal text-gray-500">Create a clean profile URL.</span></Link><Link reloadDocument className="rounded-2xl border p-5 font-bold" to="/tools/bulk-link-cleaner">Bulk Link Cleaner<span className="mt-2 block text-sm font-normal text-gray-500">Clean multiple full links.</span></Link></div></section>
+  <section id="tools" className="mt-20 scroll-mt-20"><h2 className="text-3xl md:text-4xl font-black">Related TikTok link tools</h2><div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4"><Link reloadDocument className="rounded-2xl border p-5 font-bold" to="/tools/username-extractor">Username Extractor<span className="mt-2 block text-sm font-normal text-gray-500">Read a username from a full link.</span></Link><Link reloadDocument className="rounded-2xl border p-5 font-bold" to="/tools/video-id-extractor">Video ID Extractor<span className="mt-2 block text-sm font-normal text-gray-500">Find a numeric video ID.</span></Link><Link reloadDocument className="rounded-2xl border p-5 font-bold" to="/tools/profile-link-generator">Profile Link Generator<span className="mt-2 block text-sm font-normal text-gray-500">Create a clean profile URL.</span></Link><Link reloadDocument className="rounded-2xl border p-5 font-bold" to="/tools/bulk-link-cleaner">Bulk Link Cleaner<span className="mt-2 block text-sm font-normal text-gray-500">Clean multiple full links.</span></Link></div></section>
 
-  <section className="mt-20 max-w-4xl mx-auto"><h2 className="text-3xl md:text-4xl font-black">Frequently asked questions</h2><div className="mt-8 divide-y rounded-2xl border px-6">{faqs.map(([q,a])=><details key={q} className="py-5"><summary className="cursor-pointer font-black">{q}</summary><p className="mt-3 text-sm leading-7 text-gray-600">{a}</p></details>)}</div></section>
+  <section id="faq" className="mt-20 scroll-mt-20 max-w-4xl mx-auto"><h2 className="text-3xl md:text-4xl font-black">Frequently asked questions</h2><div className="mt-8 divide-y rounded-2xl border px-6">{faqs.map(([q,a])=><details key={q} className="py-5"><summary className="cursor-pointer font-black">{q}</summary><p className="mt-3 text-sm leading-7 text-gray-600">{a}</p></details>)}</div></section>
 </div>;

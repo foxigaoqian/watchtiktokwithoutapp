@@ -15,7 +15,11 @@ interface ToolPageLayoutProps {
 }
 
 export const ToolPageLayout: React.FC<ToolPageLayoutProps> = ({ t, title, description, h1, subtitle, howTitle, howSteps, faqItems, children }) => {
-  const { lang } = useParams<{ lang?: string }>();
+  const { lang, tool } = useParams<{ lang?: string; tool: string }>();
+  const related = Object.entries(t.toolPages).map(([key, page]) => ({
+    slug: key.replace(/[A-Z]/g, c => '-' + c.toLowerCase()),
+    title: page.h1,
+  })).filter(({ slug }) => slug !== tool);
   const base = lang ? `/${lang}` : '';
 
   React.useEffect(() => {
@@ -74,6 +78,16 @@ export const ToolPageLayout: React.FC<ToolPageLayoutProps> = ({ t, title, descri
           ))}
         </div>
       </section>
+      <nav aria-label="Related tools" className="container mx-auto max-w-3xl px-4 pb-16">
+        <h2 className="text-2xl font-black mb-6">Related TikTok link tools</h2>
+        <ul className="space-y-3">
+          {related.map(({ slug, title }) => (
+            <li key={slug}>
+              <Link reloadDocument to={`${base}/tools/${slug}`} className="block rounded-xl border bg-white p-4 font-bold hover:text-pink-700 hover:underline">{title}</Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </div>
   );
 };

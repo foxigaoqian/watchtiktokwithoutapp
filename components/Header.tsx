@@ -1,5 +1,4 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
 import { Locale } from '../i18n/types';
 import { localeRoutes } from '../i18n';
 
@@ -13,8 +12,6 @@ const langLabels: Record<string, string> = {
 };
 
 export const Header: React.FC<HeaderProps> = ({ onHome, t }) => {
-  const navigate = useNavigate();
-
   return (
     <header className="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-gray-100">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
@@ -33,7 +30,7 @@ export const Header: React.FC<HeaderProps> = ({ onHome, t }) => {
               <button
                 key={r.locale}
                 type="button"
-                onClick={() => navigate(r.path)}
+                onClick={() => window.location.assign(r.path)}
                 className={`px-2 py-1 rounded text-xs font-bold transition-colors ${t.lang === r.locale ? 'bg-black text-white' : 'text-gray-400 hover:text-black'}`}
               >
                 {langLabels[r.locale]}
