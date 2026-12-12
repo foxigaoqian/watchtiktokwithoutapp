@@ -11,9 +11,7 @@
     { "source": "/pt-br", "destination": "/", "permanent": true },
     { "source": "/pt-br/:path*", "destination": "/:path*", "permanent": true }
   ],
-  "rewrites": [
-    { "source": "/tools/:path*", "destination": "/index.html" }
-  ],
+  "cleanUrls": true,
   "headers": [
     {
       "source": "/api/:path*",

@@ -53,7 +53,7 @@ const HomePage: React.FC<{ t: Locale; setView: (v: PageView) => void }> = ({ t, 
             { slug: 'profile-link-generator', tp: t.toolPages.profileLinkGenerator },
             { slug: 'bulk-link-cleaner', tp: t.toolPages.bulkLinkCleaner },
           ] as const).map(({ slug, tp }) => (
-            <Link key={slug} to={`${base}/tools/${slug}`} className="block bg-white rounded-2xl shadow-lg p-6 border border-gray-100 hover:border-pink-300 hover:shadow-xl transition-all group">
+            <Link reloadDocument key={slug} to={`${base}/tools/${slug}`} className="block bg-white rounded-2xl shadow-lg p-6 border border-gray-100 hover:border-pink-300 hover:shadow-xl transition-all group">
               <h3 className="text-lg font-black mb-2 group-hover:text-pink-600 transition-colors">{tp.h1}</h3>
               <p className="text-sm text-gray-500 mb-4">{tp.subtitle}</p>
               <span className="text-sm font-bold text-black group-hover:text-pink-600 transition-colors">Try it →</span>
@@ -129,9 +129,9 @@ const ToolPage: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Header onHome={() => navigate(base || '/')} t={t} />
+      <Header onHome={() => window.location.assign(base || '/')} t={t} />
       <main className="flex-grow">{inner()}</main>
-      <Footer setView={() => navigate(base || '/')} />
+      <Footer setView={() => window.location.assign(base || '/')} />
     </div>
   );
 };
