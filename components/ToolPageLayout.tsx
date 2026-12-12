@@ -23,25 +23,14 @@ export const ToolPageLayout: React.FC<ToolPageLayoutProps> = ({ t, title, descri
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
   }, [title, description]);
 
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: h1,
-    description,
-    url: `https://watchtiktokwithoutapp.com${base}${window.location.pathname.replace(base, '')}`,
-    applicationCategory: 'UtilitiesApplication',
-    operatingSystem: 'Any',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  };
 
   return (
     <div className="min-h-screen bg-gray-50" dir={t.dir}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       {/* Breadcrumb */}
       <div className="bg-white border-b border-gray-100 py-3">
         <div className="container mx-auto px-4 text-sm text-gray-500">
-          <Link to={base || '/'} className="hover:text-black">Home</Link>
+          <Link reloadDocument to={base || '/'} className="hover:text-black">TikTok Link Expander</Link>
           <span className="mx-2">/</span>
           <span className="text-gray-900 font-medium">{h1}</span>
         </div>

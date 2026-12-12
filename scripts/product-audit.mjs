@@ -16,5 +16,5 @@ for(const token of ["fetch('/api/expand'",'isTikTokShortLink','TikTok may still 
 for(const token of ["'vm.tiktok.com'","'vt.tiktok.com'","'t.tiktok.com'",'parseTikTokLink']) if(!service.includes(token)) throw new Error(`Parser missing: ${token}`);
 for(const token of ['MAX_REDIRECTS','AbortSignal.timeout',"redirect: 'manual'",'ALLOWED_HOSTS','Too many requests']) if(!api.includes(token)) throw new Error(`API protection missing: ${token}`);
 for(const pattern of [/no App Store redirect/i,/no login, no redirect/i,/automatically redirected by TikTok/i,/all URL cleaning happens client-side/i]) if(pattern.test(copy)||pattern.test(index)||pattern.test(component)||pattern.test(seo)) throw new Error(`Overstated claim: ${pattern}`);
-if(!Array.isArray(vercel.redirects)||!Array.isArray(vercel.rewrites)) throw new Error('Vercel routing is incomplete.');
+if(!Array.isArray(vercel.redirects)||vercel.cleanUrls !== true || vercel.rewrites?.length) throw new Error('Vercel routing is incomplete.');
 console.log('TikTok complete on-page SEO and resolver audit passed.');
